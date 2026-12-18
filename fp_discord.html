@@ -335,6 +335,38 @@
 <div style="text-align: right; font-size: 0.9em; color: gray; margin-top: 2em;">
   November 7, 2026
 </div>
+
+<hr style="border: 0; border-top: 1px solid #333; margin: 3rem 0;">
+
+<h2 style="margin-bottom: 1.8rem;">O šest týdnů později</h2>
+
+<p class="spaced-paragraph">Od chvíle, kdy jsem tenhle příběh dopsal, uběhlo skoro šest týdnů. Mezitím FP Discord překročil 1 750 členů a já jsem se ještě několikrát vrátil ke zdrojovému kódu BizzyBota. V jednu chvíli jsem totiž začal poměrně často narážet na otázky typu: „Kde najdu místnost pro právo?“ O nějakou dobu později se v poradně ptal další člen na úplně to stejné. Nedalo mi to a začal jsem přemýšlet, zda by se tenhle problém nedal vyřešit nějak elegantněji než pouhým odkazováním na možnosti vyhledávání, které nabízí samotný Discord. Už dříve jsem zmiňoval, kolik předmětových místností jsem na serveru vytvořil. Mít je všechny na jednom místě je sice hezké, ale trochu ztrácí smysl, pokud člověk stráví několik minut hledáním té správné.</p>
+
+<p class="spaced-paragraph">Discord má vlastní vyhledávání místností v sekci Browse Channels, a tak mě zajímalo, jestli bych nedokázal vytvořit něco, co bude lépe vyhovovat právě studentům FP. Na serveru jsem proto vytvořil samostatnou místnost s názvem „vyhledat-předmět“, ve které stačí kliknout na tlačítko a otevře se jednoduché formulářové okno. Do něj může člověk napsat název předmětu, jeho zkratku nebo jen část názvu. BizzyBot mu následně zobrazí seznam odpovídajících místností, na které může rovnou kliknout. Nevadí mu ani chybějící diakritika a do určité míry si poradí také s překlepy. Když například někdo místo „pravo“ napíše „prvo“, BizzyBot mu přesto dokáže nabídnout odpovídající místnosti. Využil jsem k tomu <em>fuzzy matching</em>, tedy přibližné porovnávání textu, a vytvořil vlastní bodový systém, který řadí výsledky podle relevance. Bot přitom pracuje jen s aktuálním seznamem místností, ke kterým má uživatel přístup. Nepotřebuje k tomu umělou inteligenci ani externí vyhledávací databázi. Nakonec jsem si obě řešení porovnal i v praxi a výsledky, včetně způsobu výpočtu podobnosti a bodového hodnocení, sepsal na GitHubu. Pro případné zájemce je celé <a href="https://github.com/gr3i/BizzyBot/blob/main/text_files/browse_channels_function.md" target="_blank" rel="noopener noreferrer">porovnání vyhledávačů dostupné zde</a>. Možná jsem kvůli hledání jedné místnosti zašel trochu daleko, ale zrovna tohle mě na programování baví.</p>
+
+<p class="spaced-paragraph">Další změna se týkala jailu. Před časem jsem tam místo zprávy od Anče nechal automatický obrázkový návod, jak se ověřit pomocí příkazů. Ukázalo se ale, že ne každý, kdo se připojí na Discord, ví, jak se takové příkazy používají. Někteří je napsali jako obyčejnou zprávu, jiní měli problém už se samotným napsáním lomítka. Přitom na pozadí verifikace fungovalo propojení s VUT API, odesílání e-mailů, kontrola kódů i automatické přidělování rolí v pořádku. A pak stačilo jedno lomítko na klávesnici, aby se člověk k ničemu z toho ani nedostal. Rozhodl jsem se tedy, že bude jednodušší naučit bota reagovat na kliknutí, než učit každého nového člena psát lomítko.</p>
+
+<p class="spaced-paragraph">Původní návod jsem nahradil interaktivním panelem. Nový člen si vybere způsob ověření tlačítkem a vyplní krátký formulář, kterému se v Discord API říká <em>modal</em>. Podobně potom zadá i kód z e-mailu. Původní příkazy jsem ponechal, protože se hodí například v situaci, kdy se někdo nejdřív ověří jako Host a později nastoupí na VUT.</p>
+
+<p class="spaced-paragraph">Začátkem prosince jsem se ale setkal ještě s jedním problémem, o kterém jsem do té doby ani nevěděl. Společně s Miko jsme řešili případ studentky, které nepřicházel ověřovací e-mail. Při hledání možných příčin jsem narazil na karanténu Microsoft 365. Do té chvíle jsem znal samozřejmě spamovou složku, ale o existenci samostatné e-mailové karantény jsem neměl ponětí. Pokud totiž bezpečnostní systém vyhodnotí e-mail jako potenciální hrozbu, může ho zadržet ještě před doručením do Outlooku. Student tak může prohledat celou schránku včetně spamu, a přesto zprávu nenajde, i když ji BizzyBot úspěšně odeslal.</p>
+
+<p class="spaced-paragraph">Poprosil jsem tedy Miko, aby studentce poslala odkaz na karanténu a požádala ji, aby se tam podívala. O několik hodin později mi Miko napsala, že tam e-mail skutečně našla, a krátce nato celou situaci uzavřela slovy: „Případ opraven a uzavřen.“ Konečně jsme tak měli alespoň jedno potvrzené vysvětlení toho, proč některým lidem nemusely ověřovací e-maily přicházet. Ještě ten večer jsem do jailu přidal informaci o karanténě.</p>
+
+<p class="spaced-paragraph">Při vytváření nového verifikačního panelu jsem proto myslel i na podobné situace a přidal tlačítko pro případ, že ověřovací e-mail nepřijde. Vedle odkazů na školní Outlook a jeho karanténu nabízí možnost kontaktovat někoho z moderátorského týmu. BizzyBot se přitom podívá, kdo je právě online, případně má nastavený stav Nerušit nebo je neaktivní, a podle toho nabídne vhodné kontakty. Pokud není nikdo dostupný podle těchto stavů, zobrazí menší záložní seznam. Z něj jsem mimo jiné vyřadil sebe. Přece jen se snažím o to, aby lidé nemuseli se vším chodit za mnou, ale raději přímo za studenty FP.</p>
+
+<p class="spaced-paragraph">Postupně si ale začínám uvědomovat, že jsem se nejspíš dostal do fáze, kdy se začíná projevovat princip <em>diminishing returns</em>, tedy klesajících mezních výnosů. Což se mi u projektu pro Fakultu podnikatelskou zdá docela příhodné. Zatímco první verze verifikace zásadně změnila fungování celého serveru, nad dalšími drobnými úpravami už mohu strávit celé odpoledne, aniž by si většina studentů všimla nějakého rozdílu. Neznamená to, že mě podobné věci přestaly bavit. Jen bych měl asi začít lépe rozlišovat mezi tím, co server opravdu potřebuje, a tím, co bych si ještě chtěl naprogramovat jen ze zvědavosti.</p>
+
+<p class="spaced-paragraph">Pro moderátory jsem si proto připravil krátký návod, jak postupovat, když něco nefunguje. Pokud například BizzyBot delší dobu neodpovídá, mohou sami informovat ostatní členy, aniž by čekali, až se ozvu. Dokonce jsem jim navrhl, že klidně mohou napsat, že se to vyřeší, až se Ent3i probudí. Pokémoni holt někdy spí i několik dní. Většinu běžných situací mohou moderátoři vyřešit mezi sebou a já se mezitím mohu věnovat i něčemu jinému. Třeba spaní nebo vlastní fakultě, na které mě teď čeká zkouškové období.</p>
+
+<p class="spaced-paragraph">Přijde mi docela vtipné, že první věc, kterou jsem kdy BizzyBota naučil, bylo reagovat na příkaz začínající lomítkem. A o více než rok a půl později jsem strávil nějaký čas tím, aby ho noví členové vůbec nemuseli při verifikaci používat.</p>
+
+<p class="spaced-paragraph">~ Ent3i</p>
+
+<div style="text-align: right; font-size: 0.9em; color: gray; margin-top: 2em;">
+  December 18, 2026
+</div>
+
+
 <a class="back-link" href="insights.html">&larr; Back to Insights</a>
 
 
